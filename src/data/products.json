@@ -472,23 +472,5 @@
       "King",
       "Black or brown"
     ]
-  },
-  {
-    "id": "hybrid-ice-plush-queen-mattress",
-    "name": "Hybrid Ice Plush Queen Mattress",
-    "category": "mattresses",
-    "price": 299,
-    "compareAtPrice": 599,
-    "clearance": false,
-    "inStock": true,
-    "customSizes": false,
-    "description": "Hybrid queen mattress with a plush, cooling top layer.",
-    "image": "/images/products/hybrid-ice-plush-queen-mattress.jpg",
-    "tags": [
-      "Pre-Christmas Sale",
-      "Queen",
-      "Plush",
-      "Hybrid"
-    ]
   }
 ]
