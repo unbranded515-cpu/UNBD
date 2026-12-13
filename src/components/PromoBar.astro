@@ -1,0 +1,24 @@
+---
+import { promo } from '../data/site';
+---
+{
+  promo.active && (
+    <div class="promo-bar relative z-50 bg-[#7a1010] text-white">
+      <div class="container-x flex items-center justify-center gap-x-3 gap-y-1 py-2 text-center text-xs font-semibold sm:text-sm">
+        <span aria-hidden="true">🎄</span>
+        <p>
+          <span class="font-black uppercase tracking-wide text-yellow-300">{promo.name}</span>
+          <span class="mx-1.5 opacity-60">·</span>
+          {promo.headline}
+          <span class="hidden sm:inline">
+            <span class="mx-1.5 opacity-60">·</span>
+            {promo.financing}
+          </span>
+        </p>
+        <a href="/financing" class="shrink-0 rounded-full bg-yellow-300 px-3 py-0.5 text-xs font-black text-[#7a1010] hover:bg-yellow-200">
+          Get pre-approved
+        </a>
+      </div>
+    </div>
+  )
+}

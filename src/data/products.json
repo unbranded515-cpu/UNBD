@@ -312,7 +312,7 @@
     "price": 299,
     "compareAtPrice": 499,
     "clearance": false,
-    "inStock": true,
+    "inStock": false,
     "customSizes": false,
     "description": "Modern grey linen platform bed with a tufted headboard. Solid and engineered wood frame with 13 slats and a metal centre support — no box spring required.",
     "image": "/images/products/new-york-queen-bed.jpg",
@@ -321,7 +321,8 @@
       "Grey linen",
       "Tufted headboard",
       "No box spring needed"
-    ]
+    ],
+    "sold": true
   },
   {
     "id": "riverside-queen-bed",
@@ -383,7 +384,7 @@
     "inStock": true,
     "customSizes": false,
     "description": "Black leather sofa with plush padded arms and back cushions.",
-    "image": "/images/products/alex-leather-sofa.jpg",
+    "image": "/images/products/alex-leather-sofa-showroom.jpg",
     "tags": [
       "Pre-Christmas Sale",
       "Leather"
@@ -471,6 +472,108 @@
       "Pre-Christmas Sale",
       "King",
       "Black or brown"
+    ]
+  },
+  {
+    "id": "ontario-dining-set",
+    "name": "Ontario Dining Set",
+    "category": "dining",
+    "price": null,
+    "compareAtPrice": null,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Bring timeless elegance to your dining space with this beautifully designed dining set, featuring a spacious rectangular table in a rich dark wood finish and high-back chairs with comfortable black upholstered seats. Classic styling with everyday functionality.",
+    "image": "/images/products/ontario-dining-set.jpg",
+    "tags": [
+      "Dark wood finish",
+      "High-back chairs"
+    ]
+  },
+  {
+    "id": "espresso-5pc-dining-set",
+    "name": "Espresso 5-Piece Dining Set",
+    "category": "dining",
+    "price": null,
+    "compareAtPrice": null,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "A rich espresso finish, a spacious tabletop and four stylish cross-back chairs with comfortable black cushioned seats. Its timeless design and compact layout make it ideal for everyday dining, kitchens and smaller dining spaces.",
+    "image": "/images/products/espresso-5pc-dining-set.jpg",
+    "tags": [
+      "5-piece",
+      "Seats 4",
+      "Cross-back chairs"
+    ]
+  },
+  {
+    "id": "aspen-sectional",
+    "name": "Aspen Sectional",
+    "category": "sofas",
+    "price": null,
+    "compareAtPrice": null,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": true,
+    "description": "Modern style and everyday comfort in a beautifully crafted Canadian-made sectional with clean lines, spacious seating and plush cushions. Fully customizable in a wide selection of fabrics, colours, sizes and configurations to suit your home and lifestyle.",
+    "image": "/images/products/aspen-sectional.jpg",
+    "tags": [
+      "Canadian made",
+      "Fully customizable",
+      "Chaise"
+    ]
+  },
+  {
+    "id": "celestia-3pc-power-reclining-set",
+    "name": "Celestia 3-Piece Power Reclining Set",
+    "category": "sofas",
+    "price": null,
+    "compareAtPrice": null,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Turn your living room into a high-tech sanctuary. Side-mounted one-touch power controls for multiple reclining positions and power adjustable headrests, plus USB charging ports. The loveseat has a centre console with storage and two cup holders, and the glider recliner gives a gentle back-and-forth motion. Rich brown 100% top-grain leather where the body touches, with matching faux leather elsewhere, padded pillow arms and tailored stitching.",
+    "image": "/images/products/celestia-3pc-power-reclining-set.jpg",
+    "tags": [
+      "Top-grain leather",
+      "Power recline + headrests",
+      "USB charging",
+      "Brown"
+    ]
+  },
+  {
+    "id": "washington-rocker-recliner",
+    "name": "Washington Rocker Recliner Chair",
+    "category": "sofas",
+    "price": null,
+    "compareAtPrice": null,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Ultimate relaxation with a plush cushioned backrest, generously padded armrests and soft charcoal grey upholstery with detailed stitching. The smooth rocking motion and reclining function make it perfect for watching TV or unwinding after a long day.",
+    "image": "/images/products/washington-rocker-recliner.jpg",
+    "tags": [
+      "Rocker",
+      "Recliner",
+      "Charcoal grey"
+    ]
+  },
+  {
+    "id": "brooke-coffee-table",
+    "name": "Brooke Coffee Table",
+    "category": "tables",
+    "price": 149.99,
+    "compareAtPrice": 299,
+    "clearance": true,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Two-tier coffee table with a rustic patchwork wood-look top and an open lower shelf.",
+    "image": "/images/products/brooke-coffee-table.jpg",
+    "tags": [
+      "Pre-Christmas Sale",
+      "Two-tier",
+      "Open shelf"
     ]
   }
 ]

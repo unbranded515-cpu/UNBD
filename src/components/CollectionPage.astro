@@ -17,6 +17,8 @@ const { title, description, heading, intro, category, clearanceOnly } = Astro.pr
 let products = allProducts;
 if (clearanceOnly) products = products.filter((p) => p.clearance);
 if (category) products = products.filter((p) => p.category === category);
+// Sold items go to the end of the list.
+products = [...products].sort((a, b) => Number(!!(a as any).sold) - Number(!!(b as any).sold));
 ---
 <BaseLayout title={title} description={description}>
   <section class="border-b border-charcoal/10 bg-paper">
@@ -70,7 +72,7 @@ if (category) products = products.filter((p) => p.category === category);
       ) : (
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-product-grid>
           {products.map((product) => (
-            <div data-product data-price={product.price ?? ''} data-instock={String(!!product.inStock)}>
+            <div data-product data-price={product.price ?? ''} data-instock={String(!!product.inStock && !product.sold)}>
               <ProductCard product={product} />
             </div>
           ))}

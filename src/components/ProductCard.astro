@@ -1,6 +1,6 @@
 ---
 import Placeholder from './Placeholder.astro';
-import { site } from '../data/site';
+import { site, financing } from '../data/site';
 
 interface Product {
   id: string;
@@ -14,16 +14,46 @@ interface Product {
   description: string;
   image: string;
   tags?: string[];
+  sold?: boolean;
 }
 interface Props {
   product: Product;
 }
 const { product } = Astro.props;
 const hasPrice = typeof product.price === 'number';
-const priceLabel = hasPrice ? `$${product.price}` : 'Call for price';
+const money = (n: number) =>
+  '$' + n.toLocaleString('en-CA', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const priceLabel = hasPrice ? money(product.price as number) : 'Call for price';
+const save =
+  hasPrice && product.compareAtPrice && product.compareAtPrice > (product.price as number)
+    ? product.compareAtPrice - (product.price as number)
+    : 0;
+const pct = save ? Math.round((save / (product.compareAtPrice as number)) * 100) : 0;
+const monthly = hasPrice ? Math.ceil((product.price as number) / financing.months) : 0;
+const sold = !!product.sold;
+const saveLabel = save ? 'Save ' + money(save) + (pct >= 10 ? ' · ' + pct + '% off' : '') : '';
+const monthlyLabel = '$' + monthly + '/mo';
+const regLabel = save ? 'Reg. ' + money(product.compareAtPrice as number) : '';
+const priceClass = 'text-2xl font-extrabold ' + (save ? 'text-red-600' : 'text-charcoal');
+const soldNote = "This one's gone — call us and we'll show you something similar.";
+const approveHref = '/financing?item=' + encodeURIComponent(product.name);
 ---
-<article class="group flex flex-col overflow-hidden rounded-xl2 bg-paper shadow-card transition-shadow duration-200 hover:shadow-cardHover">
-  <Placeholder label={product.name} src={product.image} alt={product.name} ratio="4/3" rounded={false} />
+<article class={`group flex flex-col overflow-hidden rounded-xl2 bg-paper shadow-card transition-shadow duration-200 hover:shadow-cardHover ${sold ? 'opacity-80' : ''}`}>
+  <div class="relative">
+    <div class={sold ? 'grayscale' : ''}>
+      <Placeholder label={product.name} src={product.image} alt={product.name} ratio="4/3" rounded={false} />
+    </div>
+    {sold && (
+      <div class="absolute inset-0 grid place-items-center bg-charcoal/35">
+        <span class="-rotate-12 rounded-lg border-4 border-white bg-red-600 px-6 py-2 text-2xl font-black uppercase tracking-widest text-white shadow-xl">Sold</span>
+      </div>
+    )}
+    {!sold && save > 0 && (
+      <span class="absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white shadow-lg">
+        {saveLabel}
+      </span>
+    )}
+  </div>
 
   <div class="flex flex-1 flex-col gap-3 p-5">
     {
@@ -39,16 +69,29 @@ const priceLabel = hasPrice ? `$${product.price}` : 'Call for price';
     <h3 class="text-lg font-semibold leading-snug text-charcoal">{product.name}</h3>
     <p class="text-sm leading-relaxed text-muted">{product.description}</p>
 
-    <div class="mt-auto flex items-baseline gap-2 pt-1">
-      <span class="text-xl font-bold text-charcoal">{priceLabel}</span>
-      {
-        product.compareAtPrice && (
-          <span class="text-sm text-muted line-through">${product.compareAtPrice}</span>
-        )
-      }
+    <div class="mt-auto pt-1">
+      {sold && <p class="text-xl font-bold text-muted">Sold</p>}
+      {!sold && (
+        <div class="flex flex-wrap items-baseline gap-x-2">
+          <span class={priceClass}>{priceLabel}</span>
+          {regLabel && <span class="text-sm text-muted line-through">{regLabel}</span>}
+        </div>
+      )}
+      {!sold && hasPrice && (
+        <p class="mt-1 text-sm font-semibold text-charcoal">
+          or <span class="text-gold-dark">{monthlyLabel}</span> · {financing.months} months at 0%
+        </p>
+      )}
+      {!sold && !hasPrice && <p class="mt-1 text-sm font-semibold text-gold-dark">0% financing available</p>}
     </div>
 
     <div class="mt-1 flex flex-col gap-2.5">
+      {sold && <p class="text-sm text-muted">{soldNote}</p>}
+      {!sold && (
+        <a href={approveHref} class="inline-flex w-full items-center justify-center rounded-full border-2 border-charcoal px-4 py-2 text-sm font-bold text-charcoal transition-colors hover:bg-charcoal hover:text-white">
+          Get pre-approved
+        </a>
+      )}
       <a
         href={site.phoneHref}
         class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-dark"

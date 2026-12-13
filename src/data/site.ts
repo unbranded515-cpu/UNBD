@@ -69,6 +69,27 @@ export const nav = [
   { label: 'Mattresses', href: '/mattresses' },
   { label: 'Dining', href: '/dining' },
   { label: 'Clearance', href: '/clearance' },
+  { label: 'Financing', href: '/financing' },
   { label: 'Custom', href: '/custom' },
   { label: 'Showroom', href: '/showroom' },
 ];
+
+// Current promotion. Shown in the top bar on every page and on the homepage.
+// To end the sale, set `active: false`.
+export const promo = {
+  active: true,
+  name: 'Pre-Christmas Sale',
+  headline: 'Up to 75% off selected items',
+  financing: '0% financing for 24 months · On-the-spot approval',
+  // Countdown target (local time). Hidden automatically once it passes.
+  endsAt: '2026-12-25T00:00:00',
+  endsLabel: 'Christmas',
+};
+
+// Financing used for the "or $X/mo" line on product cards.
+export const financing = {
+  months: 24,
+};
+
+// Paste your Google Business reviews link here to show the reviews button.
+export const googleReviewsUrl = '';
