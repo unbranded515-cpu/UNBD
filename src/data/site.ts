@@ -41,9 +41,6 @@ export const site = {
 // ever fails to load, the site falls back to the labelled placeholder box.
 const IMG = 'https://d8j0ntlcm91z4.cloudfront.net/user_34LqZFYxxERGB6v84OdOWgYjVrf/';
 export const images = {
-  // Christmas banner photo (AI). Option #2: hf_20261213_060550_3a985db3-ef68-4190-b784-e635d4daa216.png
-  holidayHero: '/images/holiday-hero.jpg',
-  holidayHeroMobile: '/images/holiday-hero-mobile.jpg',
   hero: IMG + 'hf_20260910_031547_075d580e-ea85-4a58-909a-8622e82239e6.png',
   og: IMG + 'hf_20260910_031817_ad4c7b01-ce0c-4c6c-a839-cf0288fbcdfe.png',
   categories: {
@@ -101,6 +98,5 @@ export const googleReviewsUrl = 'https://share.google/p8oyFrED70oW8SagX';
 export const newsletter = {
   active: true,
   prize: 250,
-  rules:
-    'No purchase necessary. Open to residents of Ontario, 18+. Winner drawn Jan 5, 2027 and must answer a skill-testing question. One entry per person.',
+  rules: "We'll never share your email. Unsubscribe anytime.",
 };
