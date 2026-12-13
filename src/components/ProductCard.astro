@@ -31,7 +31,7 @@ const save =
 const pct = save ? Math.round((save / (product.compareAtPrice as number)) * 100) : 0;
 const monthly = hasPrice ? Math.ceil((product.price as number) / financing.months) : 0;
 const sold = !!product.sold;
-const saveLabel = save ? 'Save ' + money(save) + (pct >= 10 ? ' · ' + pct + '% off' : '') : '';
+const saveLabel = save ? 'Save ' + money(Math.round(save)) + (pct >= 10 ? ' · ' + pct + '% off' : '') : '';
 const monthlyLabel = '$' + monthly + '/mo';
 const regLabel = save ? 'Reg. ' + money(product.compareAtPrice as number) : '';
 const priceClass = 'text-2xl font-extrabold ' + (save ? 'text-red-600' : 'text-charcoal');

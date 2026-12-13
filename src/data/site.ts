@@ -41,6 +41,8 @@ export const site = {
 // ever fails to load, the site falls back to the labelled placeholder box.
 const IMG = 'https://d8j0ntlcm91z4.cloudfront.net/user_34LqZFYxxERGB6v84OdOWgYjVrf/';
 export const images = {
+  // Christmas banner photo (AI). Option #2: hf_20261213_060550_3a985db3-ef68-4190-b784-e635d4daa216.png
+  holidayHero: IMG + 'hf_20261213_060549_d3427b0d-7693-4613-b7c2-5af74b006faa.png',
   hero: IMG + 'hf_20260910_031547_075d580e-ea85-4a58-909a-8622e82239e6.png',
   og: IMG + 'hf_20260910_031817_ad4c7b01-ce0c-4c6c-a839-cf0288fbcdfe.png',
   categories: {
@@ -93,3 +95,11 @@ export const financing = {
 
 // Paste your Google Business reviews link here to show the reviews button.
 export const googleReviewsUrl = 'https://share.google/p8oyFrED70oW8SagX';
+
+// Newsletter pop-up + giveaway. Sign-ups land in Netlify → Forms → "newsletter".
+export const newsletter = {
+  active: true,
+  prize: 250,
+  rules:
+    'No purchase necessary. Open to residents of Ontario, 18+. Winner drawn Jan 5, 2027 and must answer a skill-testing question. One entry per person.',
+};
