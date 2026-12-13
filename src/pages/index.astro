@@ -7,9 +7,9 @@ import ProductCard from '../components/ProductCard.astro';
 import { site, images, promo, financing, googleReviewsUrl } from '../data/site';
 import products from '../data/products.json';
 
-const clearance = products.filter((p) => p.clearance).slice(0, 8);
 // Cheapest headline deals shown right under the holiday banner.
 const hotDealIds = ['brooke-coffee-table', 'david-queen-bed', 'doris-king-bed', 'grey-sectional-floating-ottoman'];
+const clearance = products.filter((p) => p.clearance && !hotDealIds.includes(p.id)).slice(0, 8);
 const hotDeals = hotDealIds.map((id) => products.find((p) => p.id === id)).filter(Boolean) as typeof products;
 
 // Patio & Outdoor: auto-load every photo dropped into /public/images/patio.
@@ -74,16 +74,18 @@ const proof = [
   <section class="relative isolate overflow-hidden bg-[#1a120c] text-white">
     <img
       src={images.holidayHero}
+      srcset={`${images.holidayHeroMobile} 900w, ${images.holidayHero} 2000w`}
+      sizes="100vw"
       alt="Cozy living room decorated for Christmas with a cream sectional sofa"
       class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]"
       fetchpriority="high"
     />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/5" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-black/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/5" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
 
     <div class="container-x py-16 sm:py-24 lg:py-28">
       <div class="max-w-xl">
-        <p class="text-xs font-bold uppercase tracking-[0.3em] text-[#e8c77a]">Diamond Sofas · Pre-Christmas Sale</p>
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-[#e8c77a]"><span class="hidden sm:inline">Diamond Sofas · </span>Pre-Christmas Sale</p>
         <h2 class="mt-4 font-serif text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
           The Holiday Sale<br /><span class="italic text-[#e8c77a]">is on.</span>
         </h2>
@@ -123,8 +125,12 @@ const proof = [
         </div>
         <a href="/clearance" class="text-sm font-semibold text-gold-dark hover:text-gold">See all deals →</a>
       </div>
-      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {hotDeals.map((product) => <ProductCard product={product} />)}
+      <div class="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        {hotDeals.map((product) => (
+          <div class="w-[82%] shrink-0 snap-start sm:w-auto">
+            <ProductCard product={product} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -145,7 +151,8 @@ const proof = [
     </ul>
   </section>
 
-  <!-- 1. Hero -->
+  <!-- 1. Hero (shown when no holiday promo is running) -->
+  {!promo.active && (
   <section class="relative">
     <div class="absolute inset-0">
       <Placeholder
@@ -178,6 +185,7 @@ const proof = [
       </div>
     </div>
   </section>
+  )}
 
   <!-- 2. Category tiles -->
   <section class="section container-x">
@@ -273,8 +281,12 @@ const proof = [
       <a href="/clearance" class="text-sm font-semibold text-gold-dark hover:text-gold">See all clearance →</a>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {clearance.map((product) => <ProductCard product={product} />)}
+    <div class="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+      {clearance.map((product) => (
+          <div class="w-[82%] shrink-0 snap-start sm:w-auto">
+            <ProductCard product={product} />
+          </div>
+        ))}
     </div>
   </section>
 
