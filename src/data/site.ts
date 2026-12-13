@@ -92,4 +92,4 @@ export const financing = {
 };
 
 // Paste your Google Business reviews link here to show the reviews button.
-export const googleReviewsUrl = '';
+export const googleReviewsUrl = 'https://share.google/p8oyFrED70oW8SagX';
