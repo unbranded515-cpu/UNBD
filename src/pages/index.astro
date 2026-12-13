@@ -70,62 +70,49 @@ const proof = [
   title="Diamond Sofas MFG — Furniture Store in Kingston, Ontario"
   description="Factory-price sofas, beds, mattresses and dining sets in Kingston, Ontario. Same-day delivery, custom furniture built to order. Family-owned. Call 647-210-9552."
 >
-  <!-- 0. Holiday / Pre-Christmas Sale — text-only banner (no staged photos) -->
-  <section class="holiday-bg relative isolate overflow-hidden text-white">
-    <div class="pointer-events-none absolute inset-3 -z-10 rounded-[28px] border border-[#e8c77a]/25 sm:inset-5" aria-hidden="true"></div>
-    <div class="container-x py-16 text-center sm:py-24">
-      <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#e8c77a]">
-        <span aria-hidden="true">✦</span> Pre-Christmas Sale <span aria-hidden="true">✦</span>
-      </p>
-      <h2 class="mx-auto mt-5 max-w-4xl font-serif text-5xl font-bold leading-[1.02] sm:text-7xl lg:text-8xl">
-        The Holiday Sale<br /><span class="italic text-[#e8c77a]">is on.</span>
-      </h2>
+  <!-- 0. Holiday / Pre-Christmas Sale — full-bleed photo hero -->
+  <section class="relative isolate overflow-hidden bg-[#1a120c] text-white">
+    <img
+      src={images.holidayHero}
+      srcset={`${images.holidayHeroMobile} 900w, ${images.holidayHero} 2000w`}
+      sizes="100vw"
+      alt="Cozy living room decorated for Christmas with a cream sectional sofa"
+      class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 -z-10 bg-black/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/5" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
 
-      <div class="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 sm:mt-10 sm:gap-3">
-        <div class="rounded-2xl border border-white/15 bg-white/[0.06] px-2 py-4 backdrop-blur-sm sm:px-5 sm:py-5">
-          <p class="text-[10px] font-semibold uppercase tracking-widest sm:text-xs text-white/70">Up to</p>
-          <p class="mt-1 text-2xl font-black leading-tight sm:text-4xl text-white">75% off</p>
-          <p class="mt-1 text-xs text-white/70 sm:text-sm">selected items</p>
-        </div>
-        <div class="rounded-2xl border border-[#e8c77a]/40 bg-[#e8c77a]/10 px-2 py-4 backdrop-blur-sm sm:px-5 sm:py-5">
-          <p class="text-[10px] font-semibold uppercase tracking-widest sm:text-xs text-[#e8c77a]">Financing</p>
-          <p class="mt-1 text-2xl font-black leading-tight sm:text-4xl text-[#e8c77a]">0%</p>
-          <p class="mt-1 text-xs text-white/70 sm:text-sm">for {financing.months} months</p>
-        </div>
-        <div class="rounded-2xl border border-white/15 bg-white/[0.06] px-2 py-4 backdrop-blur-sm sm:px-5 sm:py-5">
-          <p class="text-[10px] font-semibold uppercase tracking-widest sm:text-xs text-white/70">Approval</p>
-          <p class="mt-1 text-2xl font-black leading-tight sm:text-4xl text-white">Instant</p>
-          <p class="mt-1 text-xs text-white/70 sm:text-sm">on-the-spot approval</p>
-        </div>
-      </div>
+    <div class="container-x py-16 sm:py-24 lg:py-28">
+      <div class="max-w-xl">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-[#e8c77a]"><span class="hidden sm:inline">Diamond Sofas · </span>Pre-Christmas Sale</p>
+        <h2 class="mt-4 font-serif text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
+          The Holiday Sale<br /><span class="italic text-[#e8c77a]">is on.</span>
+        </h2>
+        <p class="mt-5 text-lg text-white/85 sm:text-xl">
+          Up to <strong class="font-extrabold text-white">75% off</strong> selected items, plus
+          <strong class="font-extrabold text-white">0% financing for {financing.months} months</strong> with on-the-spot approval.
+        </p>
 
-      <p class="mt-8 hidden items-center justify-center gap-3 text-sm text-white/80" data-countdown={promo.endsAt}>
-        <span class="uppercase tracking-widest">Ends {promo.endsLabel} in</span>
-        <span class="rounded-md border border-white/25 bg-black/20 px-3 py-1 font-mono text-base font-semibold text-white" data-countdown-text></span>
-      </p>
+        <p class="mt-6 hidden items-center gap-3 text-sm text-white/80" data-countdown={promo.endsAt}>
+          <span class="uppercase tracking-widest">Ends {promo.endsLabel} in</span>
+          <span class="rounded-md border border-white/25 bg-white/10 px-3 py-1 font-mono text-base font-semibold text-white backdrop-blur" data-countdown-text></span>
+        </p>
 
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="#hot-deals" class="inline-flex items-center gap-2 rounded-full bg-[#e8c77a] px-7 py-4 text-base font-bold text-[#3b0a0a] shadow-lg shadow-black/30 transition hover:bg-[#f1d592]">
-          Shop hot deals →
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#hot-deals" class="inline-flex items-center gap-2 rounded-full bg-[#b3261e] px-7 py-4 text-base font-bold text-white shadow-lg shadow-black/30 transition hover:bg-[#c9302a]">
+            Shop hot deals →
+          </a>
+          <a href="/financing" class="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white hover:text-charcoal">
+            Get pre-approved
+          </a>
+        </div>
+        <a href={site.phoneHref} class="mt-5 inline-block text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">
+          or call {site.phone}
         </a>
-        <a href="/financing" class="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-4 text-base font-semibold text-white transition hover:bg-white hover:text-[#5a0d0d]">
-          Get pre-approved
-        </a>
       </div>
-      <a href={site.phoneHref} class="mt-5 inline-block text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline">
-        or call {site.phone}
-      </a>
     </div>
   </section>
-
-  <style>
-    .holiday-bg {
-      background:
-        radial-gradient(900px 420px at 50% -10%, rgba(232, 199, 122, 0.22), transparent 70%),
-        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.6px) 0 0 / 26px 26px,
-        linear-gradient(180deg, #7a1414 0%, #5a0d0d 55%, #3a0808 100%);
-    }
-  </style>
 
   <!-- 0a. Hot deals -->
   <section id="hot-deals" class="scroll-mt-24 bg-paper">
@@ -365,8 +352,8 @@ const proof = [
     <div class="container-x grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2">
       <Placeholder
         label="Fabric swatches and the workshop floor"
-        src="/images/custom/IMG_7664.jpg"
-        alt="Custom sectional built by Diamond Sofas for a customer's basement"
+        src={images.customWorkshop}
+        alt="Fabric swatches in the Diamond Sofa workshop"
         ratio="4/3"
       />
       <div>

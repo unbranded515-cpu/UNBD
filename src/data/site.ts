@@ -41,6 +41,8 @@ export const site = {
 // ever fails to load, the site falls back to the labelled placeholder box.
 const IMG = 'https://d8j0ntlcm91z4.cloudfront.net/user_34LqZFYxxERGB6v84OdOWgYjVrf/';
 export const images = {
+  holidayHero: '/images/holiday-hero.jpg',
+  holidayHeroMobile: '/images/holiday-hero-mobile.jpg',
   hero: IMG + 'hf_20260910_031547_075d580e-ea85-4a58-909a-8622e82239e6.png',
   og: IMG + 'hf_20260910_031817_ad4c7b01-ce0c-4c6c-a839-cf0288fbcdfe.png',
   categories: {
