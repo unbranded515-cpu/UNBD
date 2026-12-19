@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, financing } from '../data/site';
+import products from '../data/products.json';
+const items = products.filter((p: any) => !p.sold).map((p) => p.name).sort();
+const field = 'rounded-lg border border-charcoal/15 bg-paper px-3 py-2.5 text-base';
+---
+<BaseLayout
+  title="0% Financing — Get Pre-Approved | Diamond Sofas MFG Kingston"
+  description={`0% financing for ${financing.months} months with on-the-spot approval at Diamond Sofas MFG in Kingston, Ontario. Send your name, phone and the item you like and we'll call you back.`}
+>
+  <section class="border-b border-charcoal/10 bg-paper">
+    <div class="container-x py-12 sm:py-16">
+      <p class="eyebrow">Financing</p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight text-charcoal sm:text-4xl lg:text-5xl">
+        0% financing for {financing.months} months
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        On-the-spot approval. Buy now and pay later. Leave your name, phone number and the item you
+        like — we'll call you back to get you approved.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container-x">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <form
+        name="pre-approval"
+        method="POST"
+        action="/thank-you"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="grid gap-4 rounded-xl2 bg-paper p-6 shadow-card sm:p-8"
+      >
+        <input type="hidden" name="form-name" value="pre-approval" />
+        <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+        <h2 class="text-xl font-bold text-charcoal">Get pre-approved</h2>
+        <label class="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
+          Name
+          <input type="text" name="name" required autocomplete="name" class={field} />
+        </label>
+        <label class="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
+          Phone number
+          <input type="tel" name="phone" required autocomplete="tel" class={field} />
+        </label>
+        <label class="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
+          Item you're interested in
+          <input type="text" name="item" list="item-list" placeholder="e.g. Zoey Canadian Made Sectional" class={field} data-item-input />
+          <datalist id="item-list">{items.map((n) => <option value={n} />)}</datalist>
+        </label>
+        <button type="submit" class="btn-primary w-full">Send — we'll call you back</button>
+        <p class="text-xs text-muted">No obligation. Approval is subject to credit review.</p>
+      </form>
+
+      <div class="grid content-start gap-4">
+        {[
+          ['0% interest', `Spread the cost over ${financing.months} months with no interest.`],
+          ['On-the-spot approval', 'Get an answer fast — in store or over the phone.'],
+          ['Take it home now', 'Buy now and pay later on sofas, beds, mattresses and dining.'],
+        ].map(([t, b]) => (
+          <div class="rounded-xl2 bg-paper p-5 shadow-card">
+            <h3 class="font-semibold text-charcoal">{t}</h3>
+            <p class="mt-1 text-sm text-muted">{b}</p>
+          </div>
+        ))}
+        <a href={site.phoneHref} class="btn-secondary justify-center">Rather talk? Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Pre-fill the item when coming from a product card (/financing?item=...).
+  const item = new URLSearchParams(location.search).get('item');
+  const input = document.querySelector<HTMLInputElement>('[data-item-input]');
+  if (item && input) input.value = item.slice(0, 120);
+</script>
