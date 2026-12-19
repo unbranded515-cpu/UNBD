@@ -22,13 +22,14 @@
     "name": "Canadian Made Single Size Storage Bed",
     "category": "beds",
     "price": 349,
-    "compareAtPrice": null,
+    "compareAtPrice": 699,
     "clearance": true,
     "inStock": true,
     "customSizes": true,
     "description": "Canadian-made storage bed with 3 drawers and a bookcase headboard. Available in 10 different colours and any size.",
     "image": "/images/products/single-storage-bed.jpg",
     "tags": [
+      "Boxing Day Sale",
       "On sale",
       "Canadian made",
       "3 drawers + bookcase headboard",
@@ -182,7 +183,7 @@
     "description": "Grey fabric sectional sofa with a floating ottoman, two built-in cup holders, a USB charging port and a reversible chaise.",
     "image": "/images/products/grey-sectional-floating-ottoman.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "Reversible chaise",
       "USB charging",
       "2 cup holders"
@@ -352,7 +353,7 @@
     "description": "Canadian-made charcoal sectional with tufted seats and a roomy chaise.",
     "image": "/images/products/zoey-sectional.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "Canadian made",
       "Chaise"
     ]
@@ -369,7 +370,6 @@
     "description": "Canadian-made sectional with a deep cuddler corner seat in soft grey fabric.",
     "image": "/images/products/cuddler-sectional.jpg",
     "tags": [
-      "Pre-Christmas Sale",
       "Canadian made",
       "Cuddler seat"
     ]
@@ -386,7 +386,6 @@
     "description": "Black leather sofa with plush padded arms and back cushions.",
     "image": "/images/products/alex-leather-sofa-showroom.jpg",
     "tags": [
-      "Pre-Christmas Sale",
       "Leather"
     ]
   },
@@ -402,7 +401,7 @@
     "description": "Grey sectional that pulls out into a bed, with lift-up storage in the chaise.",
     "image": "/images/products/island-sectional-sofa-bed.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "Pull-out bed",
       "Storage chaise"
     ]
@@ -411,7 +410,7 @@
     "id": "amy-sofa-floating-ottoman",
     "name": "Amy Sofa with Floating Ottoman",
     "category": "sofas",
-    "price": 799,
+    "price": 699,
     "compareAtPrice": 1199,
     "clearance": false,
     "inStock": true,
@@ -419,7 +418,7 @@
     "description": "Grey sofa with a floating ottoman you can place on either side.",
     "image": "/images/products/amy-sofa-floating-ottoman.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "Floating ottoman"
     ]
   },
@@ -435,7 +434,6 @@
     "description": "Glass-top dining table with six black chairs on chrome legs. Seven pieces in all.",
     "image": "/images/products/bronx-7pc-dining-set.jpg",
     "tags": [
-      "Pre-Christmas Sale",
       "Seats 6",
       "Glass top"
     ]
@@ -452,7 +450,7 @@
     "description": "Grey upholstered queen bed with a tufted headboard.",
     "image": "/images/products/david-queen-bed.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "Queen",
       "Upholstered"
     ]
@@ -469,7 +467,7 @@
     "description": "King size bed with a channel-stitched headboard. Available in black or brown.",
     "image": "/images/products/doris-king-bed.jpg",
     "tags": [
-      "Pre-Christmas Sale",
+      "Boxing Day Sale",
       "King",
       "Black or brown"
     ]
@@ -492,16 +490,17 @@
   },
   {
     "id": "espresso-5pc-dining-set",
-    "name": "Espresso 5-Piece Dining Set",
+    "name": "Teresa 5-Piece Dining Set",
     "category": "dining",
-    "price": null,
-    "compareAtPrice": null,
+    "price": 399,
+    "compareAtPrice": 699,
     "clearance": false,
     "inStock": true,
     "customSizes": false,
     "description": "A rich espresso finish, a spacious tabletop and four stylish cross-back chairs with comfortable black cushioned seats. Its timeless design and compact layout make it ideal for everyday dining, kitchens and smaller dining spaces.",
     "image": "/images/products/espresso-5pc-dining-set.jpg",
     "tags": [
+      "Boxing Day Sale",
       "5-piece",
       "Seats 4",
       "Cross-back chairs"
@@ -546,14 +545,15 @@
     "id": "washington-rocker-recliner",
     "name": "Washington Rocker Recliner Chair",
     "category": "sofas",
-    "price": null,
-    "compareAtPrice": null,
+    "price": 399,
+    "compareAtPrice": 599,
     "clearance": false,
     "inStock": true,
     "customSizes": false,
     "description": "Ultimate relaxation with a plush cushioned backrest, generously padded armrests and soft charcoal grey upholstery with detailed stitching. The smooth rocking motion and reclining function make it perfect for watching TV or unwinding after a long day.",
     "image": "/images/products/washington-rocker-recliner.jpg",
     "tags": [
+      "Boxing Day Sale",
       "Rocker",
       "Recliner",
       "Charcoal grey"
@@ -571,9 +571,91 @@
     "description": "Two-tier coffee table with a rustic patchwork wood-look top and an open lower shelf.",
     "image": "/images/products/brooke-coffee-table.jpg",
     "tags": [
-      "Pre-Christmas Sale",
       "Two-tier",
       "Open shelf"
+    ]
+  },
+  {
+    "id": "carla-leather-sofa",
+    "name": "Carla Genuine Leather Sofa",
+    "category": "sofas",
+    "price": 1099,
+    "compareAtPrice": 1699,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Canadian-made genuine leather sofa with clean track arms and plush seat cushions. Available in 2 colours.",
+    "image": "/images/products/carla-leather-sofa.jpg",
+    "tags": [
+      "Boxing Day Sale",
+      "Genuine leather",
+      "Canadian made",
+      "2 colours"
+    ]
+  },
+  {
+    "id": "camryn-power-recliner",
+    "name": "Camryn Power Reclining Sofa",
+    "category": "sofas",
+    "price": 799,
+    "compareAtPrice": 1499,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Grey power reclining sofa with padded pillow arms and one-touch power controls.",
+    "image": "/images/products/camryn-power-recliner.jpg",
+    "tags": [
+      "Boxing Day Sale",
+      "Power recline"
+    ]
+  },
+  {
+    "id": "violet-sofa",
+    "name": "Violet Sofa",
+    "category": "sofas",
+    "price": 599,
+    "compareAtPrice": 899,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Canadian-made light grey sofa with flared arms and two accent pillows.",
+    "image": "/images/products/violet-sofa.jpg",
+    "tags": [
+      "Boxing Day Sale",
+      "Canadian made"
+    ]
+  },
+  {
+    "id": "sarah-sectional",
+    "name": "Sarah Sectional",
+    "category": "sofas",
+    "price": 1699,
+    "compareAtPrice": 2499,
+    "clearance": false,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Canadian-made U-shaped sectional with a chaise and tufted backs. Available in 2 colours.",
+    "image": "/images/products/sarah-sectional.jpg",
+    "tags": [
+      "Boxing Day Sale",
+      "Canadian made",
+      "2 colours"
+    ]
+  },
+  {
+    "id": "lucas-marble-coffee-table",
+    "name": "Lucas Marble Coffee Table",
+    "category": "tables",
+    "price": 299,
+    "compareAtPrice": 599,
+    "clearance": true,
+    "inStock": true,
+    "customSizes": false,
+    "description": "Coffee table with a white marble-look top on a dark wood base.",
+    "image": "/images/products/lucas-marble-coffee-table.jpg",
+    "tags": [
+      "Boxing Day Sale",
+      "Marble-look top"
     ]
   }
 ]
